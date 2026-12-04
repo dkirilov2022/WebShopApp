@@ -1,0 +1,28 @@
+using System.ComponentModel.DataAnnotations;
+
+namespace WebShopApp.Data.Entities;
+
+public class Product
+{
+    public int Id { get; set; }
+
+    [Required]
+    [MaxLength(30)]
+    public string ProductName { get; set; } = null!;
+    
+    [Required]
+    public int BrandId { get; set; }
+
+    public virtual Brand Brand { get; set; } = null!;
+    
+    [Required]
+    public int CategoryId { get; set; }
+
+    public virtual Category Category { get; set; } = null!;
+    
+    public string Picture { get; set; }
+    
+    public decimal Price { get; set; }
+    
+    public virtual IEnumerable<Order> Orders { get; set; } = new List<Order>();
+}

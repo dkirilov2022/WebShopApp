@@ -1,0 +1,9 @@
+bin/
+obj/
+/packages/
+riderModule.iml
+/_ReSharper.Caches/
+# Project exclude paths
+/WebShopApp/wwwroot/lib/bootstrap/dist/
+/WebShopApp/wwwroot/lib/jquery/dist/
+/WebShopApp/wwwroot/lib/jquery-validation/dist/
