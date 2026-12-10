@@ -12,7 +12,7 @@ using WebShopApp.Infrastructure.Data;
 namespace WebShopApp.Infrastructure.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20261204153431_Initial")]
+    [Migration("20261210064346_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
