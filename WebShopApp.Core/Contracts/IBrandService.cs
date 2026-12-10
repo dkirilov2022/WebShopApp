@@ -1,6 +1,8 @@
+﻿using WebShopApp.Data.Entities;
+
 namespace WebShopApp.Core.Contracts;
 
-public class IBrandService
+public interface IBrandService
 {
-    
+    Task<IEnumerable<Brand>> GetAllAsync();
 }

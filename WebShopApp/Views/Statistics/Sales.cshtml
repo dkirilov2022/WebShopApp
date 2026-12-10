@@ -1,0 +1,35 @@
+﻿@model IEnumerable<WebShopApp.Data.Entities.Order>
+
+@{
+    ViewData["Title"] = "Sales";
+}
+
+<h1>Sales</h1>
+
+<table class="table">
+    <thead>
+    <tr>
+        <th>Date</th>
+        <th>Client</th>
+        <th>Product</th>
+        <th>Quantity</th>
+        <th>Price</th>
+        <th>Discount</th>
+        <th>Total price</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var order in Model)
+    {
+        <tr>
+            <td>@order.OrderDate.ToShortDateString()</td>
+            <td>@order.User.UserName</td>
+            <td>@order.Product.ProductName</td>
+            <td>@order.Quantity</td>
+            <td>@order.Price</td>
+            <td>@order.Discount</td>
+            <td>@order.TotalPrice</td>
+        </tr>
+    }
+    </tbody>
+</table>

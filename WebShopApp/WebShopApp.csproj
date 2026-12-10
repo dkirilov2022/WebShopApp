@@ -18,6 +18,7 @@
 
     <ItemGroup>
       <ProjectReference Include="..\WebShopApp.Infrastructure\WebShopApp.Infrastructure.csproj" />
+      <ProjectReference Include="..\WebShopApp.Core\WebShopApp.Core.csproj" />
     </ItemGroup>
 
 </Project>

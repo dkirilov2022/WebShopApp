@@ -128,6 +128,8 @@ namespace WebShopApp.Areas.Identity.Pages.Account
 
                 if (result.Result.Succeeded)
                 {
+                    await _userManager.AddToRoleAsync(user, "Client");
+
                     await _signInManager.SignInAsync(user, false);
                     return LocalRedirect(returnUrl);
                 }

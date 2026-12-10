@@ -25,6 +25,16 @@
                     <li class="nav-item">
                         <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
                     </li>
+                    @if (User.IsInRole("Administrator"))
+                    {
+                        <li class="nav-item dropdown">
+                            <a class="nav-link text-dark dropdown-toggle" href="#" id="statisticsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">Statistics</a>
+                            <ul class="dropdown-menu" aria-labelledby="statisticsDropdown">
+                                <li><a class="dropdown-item" asp-area="" asp-controller="Statistics" asp-action="Clients">Clients</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-controller="Statistics" asp-action="Sales">Sales</a></li>
+                            </ul>
+                        </li>
+                    }
                 </ul>
                 <partial name="_LoginPartial"/>
             </div>

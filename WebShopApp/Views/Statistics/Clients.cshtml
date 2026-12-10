@@ -1,0 +1,33 @@
+﻿@model IEnumerable<WebShopApp.Data.Entities.ApplicationUser>
+
+@{
+    ViewData["Title"] = "Clients";
+}
+
+<h1>Clients</h1>
+
+<table class="table">
+    <thead>
+    <tr>
+        <th>Username</th>
+        <th>First name</th>
+        <th>Last name</th>
+        <th>Email</th>
+        <th>Address</th>
+        <th>Phone</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var client in Model)
+    {
+        <tr>
+            <td>@client.UserName</td>
+            <td>@client.FirstName</td>
+            <td>@client.LastName</td>
+            <td>@client.Email</td>
+            <td>@client.Address</td>
+            <td>@client.PhoneNumber</td>
+        </tr>
+    }
+    </tbody>
+</table>

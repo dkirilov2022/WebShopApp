@@ -1,6 +1,8 @@
+﻿using WebShopApp.Data.Entities;
+
 namespace WebShopApp.Core.Contracts;
 
-public class ICategoryService
+public interface ICategoryService
 {
-    
+    Task<IEnumerable<Category>> GetAllAsync();
 }
