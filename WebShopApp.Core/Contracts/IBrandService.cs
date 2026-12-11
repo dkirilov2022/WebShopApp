@@ -4,5 +4,7 @@ namespace WebShopApp.Core.Contracts;
 
 public interface IBrandService
 {
-    Task<IEnumerable<Brand>> GetAllAsync();
+    List<Brand> GetBrands();
+    Brand GetBrandById(int brandId);
+    List<Product> GetProductByBrand(int brandId);
 }

@@ -7,15 +7,26 @@ namespace WebShopApp.Core.Services;
 
 public class CategoryService : ICategoryService
 {
-    private readonly ApplicationDbContext context;
+    private readonly ApplicationDbContext _context;
 
     public CategoryService(ApplicationDbContext context)
     {
-        this.context = context;
+        _context = context;
+    }
+    public Category GetCategoryById(int categoryId)
+    {
+        return _context.Categories.Find(categoryId);
     }
 
-    public async Task<IEnumerable<Category>> GetAllAsync()
+    public List<Category> GetCategories()
     {
-        return await this.context.Categories.ToListAsync();
+        List<Category> categories = _context.Categories.ToList();
+        return categories;
+    }
+
+    public List<Product> GetProductByCategory(int categoryId)
+    {
+        return _context.Products
+            .Where(x => x.CategoryId == categoryId).ToList();
     }
 }

@@ -4,5 +4,7 @@ namespace WebShopApp.Core.Contracts;
 
 public interface ICategoryService
 {
-    Task<IEnumerable<Category>> GetAllAsync();
+    List<Category> GetCategories();
+    Category GetCategoryById(int categoryId);
+    List<Product> GetProductByCategory(int categoryId);
 }

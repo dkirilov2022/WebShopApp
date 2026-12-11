@@ -5,17 +5,28 @@ using WebShopApp.Infrastructure.Data;
 
 namespace WebShopApp.Core.Services;
 
-public class BrandService : IBrandService
+public class BrandService :IBrandService
 {
-    private readonly ApplicationDbContext context;
+    private readonly ApplicationDbContext _context;
 
     public BrandService(ApplicationDbContext context)
     {
-        this.context = context;
+        _context = context;
+    }
+    public Brand GetBrandById(int brandId)
+    {
+        return _context.Brands.Find(brandId);
     }
 
-    public async Task<IEnumerable<Brand>> GetAllAsync()
+    public List<Brand> GetBrands()
     {
-        return await this.context.Brands.ToListAsync();
+        List<Brand> brands = _context.Brands.ToList();
+        return brands;
+    }
+
+    public List<Product> GetProductByBrand(int brandId)
+    {
+        return _context.Products
+            .Where(x => x.BrandId == brandId).ToList();
     }
 }
